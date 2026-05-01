@@ -1,0 +1,23 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36327.8 d17.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{D2ABAB84-BF74-430A-B69E-9DC6D40DDA17}") = "A13_report", "A13_report.dwproj", "{0228DE5A-E555-6BEA-790E-9AD70656607A}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Development|Default = Development|Default
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{0228DE5A-E555-6BEA-790E-9AD70656607A}.Development|Default.ActiveCfg = Development
+		{0228DE5A-E555-6BEA-790E-9AD70656607A}.Development|Default.Build.0 = Development
+		{0228DE5A-E555-6BEA-790E-9AD70656607A}.Development|Default.Deploy.0 = Development
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {E673BC5A-934F-4609-8B2A-AA7E7F2EF514}
+	EndGlobalSection
+EndGlobal

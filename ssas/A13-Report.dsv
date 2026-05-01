@@ -1,0 +1,206 @@
+﻿<DataSourceView xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ddl2="http://schemas.microsoft.com/analysisservices/2003/engine/2" xmlns:ddl2_2="http://schemas.microsoft.com/analysisservices/2003/engine/2/2" xmlns:ddl100_100="http://schemas.microsoft.com/analysisservices/2008/engine/100/100" xmlns:ddl200="http://schemas.microsoft.com/analysisservices/2010/engine/200" xmlns:ddl200_200="http://schemas.microsoft.com/analysisservices/2010/engine/200/200" xmlns:ddl300="http://schemas.microsoft.com/analysisservices/2011/engine/300" xmlns:ddl300_300="http://schemas.microsoft.com/analysisservices/2011/engine/300/300" xmlns:ddl400="http://schemas.microsoft.com/analysisservices/2012/engine/400" xmlns:ddl400_400="http://schemas.microsoft.com/analysisservices/2012/engine/400/400" xmlns:ddl500="http://schemas.microsoft.com/analysisservices/2013/engine/500" xmlns:ddl500_500="http://schemas.microsoft.com/analysisservices/2013/engine/500/500" xmlns:dwd="http://schemas.microsoft.com/DataWarehouse/Designer/1.0" dwd:design-time-name="f174f8b9-f0d7-49b9-a4a1-853b0e4839b2" xmlns="http://schemas.microsoft.com/analysisservices/2003/engine">
+  <ID>A13-Report</ID>
+  <Name>A13-Report</Name>
+  <CreatedTimestamp>0001-01-01T00:00:00Z</CreatedTimestamp>
+  <LastSchemaUpdate>0001-01-01T00:00:00Z</LastSchemaUpdate>
+  <Annotations>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:ShowFriendlyNames</Name>
+      <Value>true</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:CurrentLayout</Name>
+      <Value>_ALL_TABLES_</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:SchemaRestriction</Name>
+      <Value></Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:RetrieveRelationships</Name>
+      <Value>true</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:Layouts</Name>
+      <Value>
+        <Layouts xmlns="">
+          <Diagram>
+            <Name>_ALL_TABLES_</Name>
+            <DiagramLayout />
+            <ShowRelationshipNames>False</ShowRelationshipNames>
+            <UseDiagramDefaultLayout>True</UseDiagramDefaultLayout>
+            <DiagramViewPortLeft>0</DiagramViewPortLeft>
+            <DiagramViewPortTop>0</DiagramViewPortTop>
+            <DiagramBoundingLeft>0</DiagramBoundingLeft>
+            <DiagramBoundingTop>0</DiagramBoundingTop>
+            <DiagramZoom>100</DiagramZoom>
+          </Diagram>
+        </Layouts>
+      </Value>
+    </Annotation>
+  </Annotations>
+  <DataSourceID>A13-report</DataSourceID>
+  <Schema>
+    <xs:schema id="A13-Report" xmlns="" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" xmlns:msprop="urn:schemas-microsoft-com:xml-msprop">
+      <xs:element name="A13-Report" msdata:IsDataSet="true" msdata:UseCurrentLocale="true" msprop:design-time-name="8e2ae5af-6c87-490a-8de7-65a83d3725fc">
+        <xs:complexType>
+          <xs:choice minOccurs="0" maxOccurs="unbounded">
+            <xs:element name="dbo_fact_campaign_performance" msprop:DbTableName="fact_campaign_performance" msprop:FriendlyName="fact_campaign_performance" msprop:TableType="Table" msprop:DbSchemaName="dbo" msprop:design-time-name="e0c2eafb-7854-4fa8-b40d-2f1857d6bd99">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="fact_id" msdata:ReadOnly="true" msdata:AutoIncrement="true" msprop:FriendlyName="fact_id" msprop:DbColumnName="fact_id" msprop:design-time-name="75f00f5c-b40b-40eb-a18c-618757df0cce" type="xs:int" />
+                  <xs:element name="company_id" msprop:FriendlyName="company_id" msprop:DbColumnName="company_id" msprop:design-time-name="ba3dd22f-1a01-4e57-88a5-deb621b24a4d" type="xs:int" minOccurs="0" />
+                  <xs:element name="campaign_id" msprop:FriendlyName="campaign_id" msprop:DbColumnName="campaign_id" msprop:design-time-name="200c2dd6-3203-4d5f-9677-27b89931cb3b" type="xs:int" minOccurs="0" />
+                  <xs:element name="customer_segment_id" msprop:FriendlyName="customer_segment_id" msprop:DbColumnName="customer_segment_id" msprop:design-time-name="054f3054-40eb-47ad-b8a0-3af37a7b2190" type="xs:int" minOccurs="0" />
+                  <xs:element name="location_id" msprop:FriendlyName="location_id" msprop:DbColumnName="location_id" msprop:design-time-name="cdec8c59-7bce-445a-88ac-1af51bdfdf0a" type="xs:int" minOccurs="0" />
+                  <xs:element name="date_id" msprop:FriendlyName="date_id" msprop:DbColumnName="date_id" msprop:design-time-name="9440e492-9047-46e6-8abd-42ad70a3d3ed" type="xs:dateTime" minOccurs="0" />
+                  <xs:element name="clicks" msprop:FriendlyName="clicks" msprop:DbColumnName="clicks" msprop:design-time-name="ec44552f-30f6-4b44-a977-4de0ae2e76e9" type="xs:int" minOccurs="0" />
+                  <xs:element name="impressions" msprop:FriendlyName="impressions" msprop:DbColumnName="impressions" msprop:design-time-name="69a88bde-979f-420c-adc4-b41c2b5789a1" type="xs:int" minOccurs="0" />
+                  <xs:element name="conversion_rate" msprop:FriendlyName="conversion_rate" msprop:DbColumnName="conversion_rate" msprop:design-time-name="83ac1934-7a96-450c-a5b4-fc059d15eace" type="xs:double" minOccurs="0" />
+                  <xs:element name="acquisition_cost" msprop:FriendlyName="acquisition_cost" msprop:DbColumnName="acquisition_cost" msprop:design-time-name="05e1e27b-04ac-4e1c-bd8a-805fe14f20eb" type="xs:double" minOccurs="0" />
+                  <xs:element name="roi" msprop:FriendlyName="roi" msprop:DbColumnName="roi" msprop:design-time-name="b460d76b-98a6-46b5-b7c5-7e50e066355a" type="xs:double" minOccurs="0" />
+                  <xs:element name="engagement_score" msprop:FriendlyName="engagement_score" msprop:DbColumnName="engagement_score" msprop:design-time-name="2540b0a8-0622-4a59-bf89-00cfc7b42214" type="xs:double" minOccurs="0" />
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="dbo_dim_location" msprop:DbTableName="dim_location" msprop:FriendlyName="dim_location" msprop:TableType="Table" msprop:DbSchemaName="dbo" msprop:design-time-name="16ab1a8c-7495-42d4-857a-0d205e2f34c2">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="location_id" msdata:ReadOnly="true" msdata:AutoIncrement="true" msprop:FriendlyName="location_id" msprop:DbColumnName="location_id" msprop:design-time-name="3d5c268d-0484-4471-8792-038dfe2ae1d6" type="xs:int" />
+                  <xs:element name="city" msprop:FriendlyName="city" msprop:DbColumnName="city" msprop:design-time-name="f5394b9c-912a-4c36-8006-c8e5100c0662" minOccurs="0">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="100" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="country" msprop:FriendlyName="country" msprop:DbColumnName="country" msprop:design-time-name="e423ecc7-5c85-4b77-9a2c-89ea0b22e1cb" minOccurs="0">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="100" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="dbo_dim_company" msprop:DbTableName="dim_company" msprop:FriendlyName="dim_company" msprop:TableType="Table" msprop:DbSchemaName="dbo" msprop:design-time-name="aefaae5a-c618-49f0-92bc-09c5bd94c6fd">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="company_id" msdata:ReadOnly="true" msdata:AutoIncrement="true" msprop:FriendlyName="company_id" msprop:DbColumnName="company_id" msprop:design-time-name="8520764f-b98d-4386-8389-934aa2c4fb6f" type="xs:int" />
+                  <xs:element name="company_name" msprop:FriendlyName="company_name" msprop:DbColumnName="company_name" msprop:design-time-name="91462428-d29a-4808-92e0-2b220b891e8b" minOccurs="0">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="100" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="dbo_dim_time" msprop:DbTableName="dim_time" msprop:FriendlyName="dim_time" msprop:TableType="Table" msprop:DbSchemaName="dbo" msprop:design-time-name="48076a70-c935-4725-b419-d0945b163ff2">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="date_id" msprop:FriendlyName="date_id" msprop:DbColumnName="date_id" msprop:design-time-name="e76aca9d-15df-4324-8e6c-b79678d8c931" type="xs:dateTime" />
+                  <xs:element name="year" msprop:FriendlyName="year" msprop:DbColumnName="year" msprop:design-time-name="30b13051-b954-4671-957d-d369afa4b9d2" type="xs:int" minOccurs="0" />
+                  <xs:element name="month" msprop:FriendlyName="month" msprop:DbColumnName="month" msprop:design-time-name="37099488-9e60-483e-89c8-6a582cb59f4e" type="xs:int" minOccurs="0" />
+                  <xs:element name="day" msprop:FriendlyName="day" msprop:DbColumnName="day" msprop:design-time-name="aa523b03-d173-43c0-b506-d22df382430d" type="xs:int" minOccurs="0" />
+                  <xs:element name="week" msprop:FriendlyName="week" msprop:DbColumnName="week" msprop:design-time-name="611a62a6-3d95-4236-b795-162be39bb034" type="xs:int" minOccurs="0" />
+                  <xs:element name="quarter" msprop:FriendlyName="quarter" msprop:DbColumnName="quarter" msprop:design-time-name="4ef80e9b-f93c-401e-b6f5-1cbf7944cc3e" type="xs:int" minOccurs="0" />
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="dbo_dim_campaign" msprop:DbTableName="dim_campaign" msprop:FriendlyName="dim_campaign" msprop:TableType="Table" msprop:DbSchemaName="dbo" msprop:design-time-name="4d76ff1b-b092-4482-b533-49334eb9ec5d">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="campaign_id" msdata:ReadOnly="true" msdata:AutoIncrement="true" msprop:FriendlyName="campaign_id" msprop:DbColumnName="campaign_id" msprop:design-time-name="63a978da-72eb-4ecb-b01d-888fb1372796" type="xs:int" />
+                  <xs:element name="campaign_type" msprop:FriendlyName="campaign_type" msprop:DbColumnName="campaign_type" msprop:design-time-name="2ceac558-e149-4912-899b-beff8bdd7e15" minOccurs="0">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="100" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="duration" msprop:FriendlyName="duration" msprop:DbColumnName="duration" msprop:design-time-name="cedd971d-ea5b-4712-9f71-a502d1348142" type="xs:int" minOccurs="0" />
+                  <xs:element name="channels_used" msprop:FriendlyName="channels_used" msprop:DbColumnName="channels_used" msprop:design-time-name="1091a50a-4869-47b3-b26c-173a24956df2" minOccurs="0">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="100" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="dbo_dim_customer" msprop:DbTableName="dim_customer" msprop:FriendlyName="dim_customer" msprop:TableType="Table" msprop:DbSchemaName="dbo" msprop:design-time-name="ab3d1090-8dd9-4f45-b46d-8ffe0bf63f5c">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="customer_segment_id" msdata:ReadOnly="true" msdata:AutoIncrement="true" msprop:FriendlyName="customer_segment_id" msprop:DbColumnName="customer_segment_id" msprop:design-time-name="01594bab-89fd-49e3-a099-0561d5244b2d" type="xs:int" />
+                  <xs:element name="customer_segment" msprop:FriendlyName="customer_segment" msprop:DbColumnName="customer_segment" msprop:design-time-name="a5a7c83a-3b0a-46f6-9eb1-c6869355367e" minOccurs="0">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="100" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="target_audience" msprop:FriendlyName="target_audience" msprop:DbColumnName="target_audience" msprop:design-time-name="4bf6b477-e46e-4939-9cca-808bf0e391e6" minOccurs="0">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="100" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+          </xs:choice>
+        </xs:complexType>
+        <xs:unique name="Constraint1" msdata:PrimaryKey="true">
+          <xs:selector xpath=".//dbo_fact_campaign_performance" />
+          <xs:field xpath="fact_id" />
+        </xs:unique>
+        <xs:unique name="dbo_dim_location_Constraint1" msdata:ConstraintName="Constraint1" msdata:PrimaryKey="true">
+          <xs:selector xpath=".//dbo_dim_location" />
+          <xs:field xpath="location_id" />
+        </xs:unique>
+        <xs:unique name="dbo_dim_company_Constraint1" msdata:ConstraintName="Constraint1" msdata:PrimaryKey="true">
+          <xs:selector xpath=".//dbo_dim_company" />
+          <xs:field xpath="company_id" />
+        </xs:unique>
+        <xs:unique name="dbo_dim_time_Constraint1" msdata:ConstraintName="Constraint1" msdata:PrimaryKey="true">
+          <xs:selector xpath=".//dbo_dim_time" />
+          <xs:field xpath="date_id" />
+        </xs:unique>
+        <xs:unique name="dbo_dim_campaign_Constraint1" msdata:ConstraintName="Constraint1" msdata:PrimaryKey="true">
+          <xs:selector xpath=".//dbo_dim_campaign" />
+          <xs:field xpath="campaign_id" />
+        </xs:unique>
+        <xs:unique name="dbo_dim_customer_Constraint1" msdata:ConstraintName="Constraint1" msdata:PrimaryKey="true">
+          <xs:selector xpath=".//dbo_dim_customer" />
+          <xs:field xpath="customer_segment_id" />
+        </xs:unique>
+        <xs:keyref name="FK_Campaign_dim" refer="dbo_dim_campaign_Constraint1">
+          <xs:selector xpath=".//dbo_fact_campaign_performance" />
+          <xs:field xpath="campaign_id" />
+        </xs:keyref>
+        <xs:keyref name="FK_Company_dim" refer="dbo_dim_company_Constraint1">
+          <xs:selector xpath=".//dbo_fact_campaign_performance" />
+          <xs:field xpath="company_id" />
+        </xs:keyref>
+        <xs:keyref name="FK_Time_dim" refer="dbo_dim_time_Constraint1">
+          <xs:selector xpath=".//dbo_fact_campaign_performance" />
+          <xs:field xpath="date_id" />
+        </xs:keyref>
+        <xs:keyref name="FK_Customer_dim" refer="dbo_dim_customer_Constraint1">
+          <xs:selector xpath=".//dbo_fact_campaign_performance" />
+          <xs:field xpath="customer_segment_id" />
+        </xs:keyref>
+        <xs:keyref name="FK_Location_dim" refer="dbo_dim_location_Constraint1">
+          <xs:selector xpath=".//dbo_fact_campaign_performance" />
+          <xs:field xpath="location_id" />
+        </xs:keyref>
+      </xs:element>
+    </xs:schema>
+    <A13-Report xmlns="" />
+  </Schema>
+</DataSourceView>

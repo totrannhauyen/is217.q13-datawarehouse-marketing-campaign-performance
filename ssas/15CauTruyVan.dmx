@@ -1,0 +1,248 @@
+﻿/*
+1) Tỉ lệ Conversion — trung bình / min / max (Roll-up toàn bộ)
+*/
+-- Roll-up: avg / min / max của Conversion Rate trên toàn bộ dữ liệu (tất cả thời gian)
+WITH 
+MEMBER [Measures].[Avg Conversion] AS 
+    Avg( [Dim Time].[Date Id].Members, [Measures].[Conversion Rate] )
+MEMBER [Measures].[Min Conversion] AS 
+    Min( [Dim Time].[Date Id].Members, [Measures].[Conversion Rate] )
+MEMBER [Measures].[Max Conversion] AS 
+    Max( [Dim Time].[Date Id].Members, [Measures].[Conversion Rate] )
+SELECT 
+{ [Measures].[Avg Conversion], [Measures].[Min Conversion], [Measures].[Max Conversion] } ON COLUMNS
+FROM [A13-Report]
+/*
+2) Mô tả Conversion Rate cho từng Campaign_Type (summary: count, avg, min, max)
+*/
+-- Thống kê Conversion Rate theo Campaign Type
+WITH 
+MEMBER [Measures].[Conv Avg] AS Avg( [Dim Time].[Date Id], [Measures].[Conversion Rate] )
+MEMBER [Measures].[Conv Min] AS Min( [Dim Time].[Date Id], [Measures].[Conversion Rate] )
+MEMBER [Measures].[Conv Max] AS Max( [Dim Time].[Date Id], [Measures].[Conversion Rate] )
+SELECT 
+{ [Measures].[Conv Avg], [Measures].[Conv Min], [Measures].[Conv Max], [Measures].[Conversion Rate] } ON COLUMNS,
+NON EMPTY [Dim Campaign].[Campaign Type].Members ON ROWS
+FROM [A13-Report]
+/*
+3) Số lượng chiến dịch theo Campaign Type và Channel
+*/
+-- Đếm campaign (số campaign_id) theo Campaign Type × Channel
+WITH MEMBER [Measures].[Campaign Count] AS 
+    Count(NonEmpty( [Dim Campaign].[Campaign].Members, [Measures].[Clicks] ))  -- giả sử mỗi campaign là một member trong hierarchy Campaign
+SELECT 
+{ [Measures].[Campaign Count] } ON COLUMNS,
+NON EMPTY 
+    CrossJoin( [Dim Campaign].[Campaign Type].Members, [Dim Campaign].[Channels Used].Members ) ON ROWS
+FROM [A13-Report]
+/*
+3) Số lượng chiến dịch theo Campaign Type và Channel
+*/
+-- Đếm campaign (số campaign_id) theo Campaign Type × Channel
+WITH MEMBER [Measures].[Campaign Count] AS 
+    Count(NonEmpty( [Dim Campaign].[Campaign Id].Members, [Measures].[Clicks] ))  -- giả sử mỗi campaign là một member trong hierarchy Campaign
+SELECT 
+{ [Measures].[Campaign Count] } ON COLUMNS,
+NON EMPTY 
+    CrossJoin( [Dim Campaign].[Campaign Type].Members, [Dim Campaign].[Channels Used].Members ) ON ROWS
+FROM [A13-Report]
+/*
+4) Trung bình Impressions theo Target Audience thấp nhất
+*/
+-- Tìm Target Audience có trung bình Impressions thấp nhất
+WITH MEMBER [Measures].[Impr Avg] AS 
+    Avg( [Dim Time].[Date Id], [Measures].[Impressions] )
+
+SELECT 
+{ [Measures].[Impr Avg] } ON COLUMNS,
+NON EMPTY 
+    Order( [Dim Customer].[Target Audience].Members, [Measures].[Impr Avg], BASC ) ON ROWS
+FROM [A13-Report]
+/*
+5) Loại chiến dịch có Clicks trung bình cao nhất
+*/
+-- Campaign Type có clicks trung bình cao nhất
+WITH 
+MEMBER [Measures].[Clicks Avg] AS 
+    Avg( [Dim Time].[Date Id].Members, [Measures].[Clicks] )
+
+SELECT 
+    { [Measures].[Clicks Avg] } ON COLUMNS,
+    NON EMPTY 
+        TopCount(
+            Except( [Dim Campaign].[Campaign Type].Members, {[Dim Campaign].[Campaign Type].[All]} ),
+            1,
+            [Measures].[Clicks Avg]
+        ) ON ROWS
+FROM [A13-Report]
+/*
+6) ROI trung bình nhóm theo cả Channel Used và Target_Audience
+*/
+-- ROI trung bình theo (Channel Used) x (Target Audience)
+WITH 
+MEMBER [Measures].[ROI Avg] AS 
+    Avg( [Dim Time].[Date Id].Members, [Measures].[ROI] )
+
+SELECT 
+    { [Measures].[ROI Avg] } ON COLUMNS,
+    NON EMPTY 
+        CrossJoin(
+            Except([Dim Campaign].[Channels Used].Members, {[Dim Campaign].[Channels Used].[All]}),
+            Except([Dim Customer].[Target Audience].Members, {[Dim Customer].[Target Audience].[All]})
+        ) ON ROWS
+FROM [A13-Report]
+/*
+7) Công ty có ROI ổn định nhất
+*/
+-- Company with smallest standard deviation of ROI over time (ổn định nhất)
+WITH 
+MEMBER [Measures].[ROI StdDev] AS 
+    Stdev( [Dim Time].[Date Id].Members, [Measures].[ROI] )  -- hoặc StdevP tùy engine
+SELECT 
+    { [Measures].[ROI StdDev], [Measures].[ROI] } ON COLUMNS,
+    NON EMPTY 
+        Order(
+            Filter(
+                [Dim Company].[Company Name].Members,
+                NOT [Dim Company].[Company Name].CurrentMember.Name = "Unknown"
+            ),
+            [Measures].[ROI StdDev],
+            BASC
+        ) ON ROWS
+FROM [A13-Report]
+/*
+8) Audience có chi phí trung bình Acquisition Cost cao nhất
+*/
+WITH 
+MEMBER [Measures].[Acq Avg] AS 
+    Avg( [Dim Time].[Date Id].Members, [Measures].[Acquisition Cost] )
+
+SELECT 
+    { [Measures].[Acq Avg] } ON COLUMNS,
+    NON EMPTY 
+        TopCount(
+            Except(
+                [Dim Customer].[Target Audience].Members, 
+                {[Dim Customer].[Target Audience].[All]}
+            ),
+            1,
+            [Measures].[Acq Avg]
+        ) ON ROWS
+FROM [A13-Report]
+/*
+9) Trung bình ROI theo Campaign Type và Channel Used, so sánh giữa các Target Audience
+*/
+-- ROI trung bình theo Campaign Type x Channel Used, phân tách theo Target Audience (sử dụng ON PAGES để so sánh nhiều audiences)
+WITH 
+MEMBER [Measures].[ROI Avg] AS 
+    Avg( [Dim Time].[Date Id].Members, [Measures].[ROI] )
+
+SELECT 
+    { [Measures].[ROI Avg] } ON COLUMNS,
+    NON EMPTY 
+        CrossJoin(
+            Except([Dim Campaign].[Campaign Type].Members, {[Dim Campaign].[Campaign Type].[All]}),
+            Except([Dim Campaign].[Channels Used].Members, {[Dim Campaign].[Channels Used].[All]})
+        ) ON ROWS
+FROM [A13-Report]
+WHERE ( [Dim Customer].[Target Audience].CurrentMember )
+  -- để so sánh, lặp qua các Target Audience (tool/BI sẽ cho phép chọn nhiều pages)
+/*
+10) Với mỗi Audience_Type, trong từng Channel_Used, drill xuống Campaign_Type, pivot theo Month để so sánh tỷ lệ ROI
+*/
+-- Pivot: Columns = Month; Rows = Audience × Channel × Campaign Type; Measure = ROI Avg
+WITH 
+MEMBER [Measures].[ROI Avg] AS 
+    Avg( Descendants([Dim Time].[All Periods], [Dim Time].[Date]), [Measures].[ROI] )
+
+SELECT
+    NON EMPTY [Dim Time].[Month].Members ON COLUMNS,
+    NON EMPTY 
+        Hierarchize(
+            CrossJoin(
+                Except([Dim Customer].[Target Audience].Members, {[Dim Customer].[Target Audience].[All]}),
+                CrossJoin(
+                    Except([Dim Campaign].[Channels Used].Members, {[Dim Campaign].[Channels Used].[All]}),
+                    Except([Dim Campaign].[Campaign Type].Members, {[Dim Campaign].[Campaign Type].[All]})
+                )
+            )
+        ) ON ROWS
+FROM [A13-Report]
+/*
+11) Phân phối Acquisition Cost
+*/
+-- Liệt kê Acquisition Cost trung bình theo campaign để BI tạo histogram
+WITH MEMBER [Measures].[Acq Avg per Campaign] AS 
+    Avg( [Dim Time].[Date Id], [Measures].[Acquisition Cost] )
+
+SELECT 
+{ [Measures].[Acq Avg per Campaign] } ON COLUMNS,
+NON EMPTY 
+    [Dim Campaign].[Campaign Id].Members ON ROWS
+FROM [A13-Report]
+
+/*
+12) So sánh Engagement Score giữa các nhóm Audience
+*/
+WITH MEMBER [Measures].[Engagement Avg] AS 
+    Avg( [Dim Time].[Date Id], [Measures].[Engagement Score] )
+
+SELECT 
+{ [Measures].[Engagement Avg] } ON COLUMNS,
+NON EMPTY 
+    [Dim Customer].[Target Audience].Members ON ROWS
+FROM [A13-Report]
+
+/*
+13) Quan hệ Impressions và Clicks (co-occurrence / ratio)
+*/
+WITH
+MEMBER [Measures].[Impressions Avg] AS Avg( [Dim Time].[Date Id], [Measures].[Impressions] )
+MEMBER [Measures].[Clicks Avg] AS Avg( [Dim Time].[Date Id], [Measures].[Clicks] )
+MEMBER [Measures].[CTR Avg] AS 
+    IIF( [Measures].[Impressions Avg] = 0, NULL, [Measures].[Clicks Avg] / [Measures].[Impressions Avg] )
+
+SELECT 
+{ [Measures].[Impressions Avg], [Measures].[Clicks Avg], [Measures].[CTR Avg] } ON COLUMNS,
+NON EMPTY 
+    [Dim Campaign].[Campaign Type].Members ON ROWS
+FROM [A13-Report]
+/*
+14) Tỷ lệ chiến dịch thành công (ROI > 0) theo từng tháng
+*/
+WITH 
+-- Tập hợp tất cả campaigns
+SET [AllCampaigns] AS [Dim Campaign].[Campaign Id].Members
+
+-- Đếm campaign thành công trong 1 tháng (sử dụng hàm Filter trên set campaigns với condition ROI>0 cho month context)
+MEMBER [Measures].[Successful Campaigns] AS 
+    Count(
+      Filter( [AllCampaigns], ( [Measures].[ROI] > 0 ) )
+    )
+
+MEMBER [Measures].[Total Campaigns] AS 
+    Count( [AllCampaigns] )
+
+MEMBER [Measures].[Success Rate] AS 
+    IIF( [Measures].[Total Campaigns] = 0, NULL, [Measures].[Successful Campaigns] / [Measures].[Total Campaigns] )
+
+SELECT 
+{ [Measures].[Success Rate], [Measures].[Successful Campaigns], [Measures].[Total Campaigns] } ON COLUMNS,
+NON EMPTY 
+    [Dim Time].[Month].Members ON ROWS
+FROM [A13-Report]
+/*
+15) Heatmap tương quan
+*/
+-- Ma trận Channel Used (rows) x Target Audience (columns) với giá trị ROI Avg (dùng để vẽ heatmap)
+WITH MEMBER [Measures].[ROI Avg] AS 
+    Avg( [Dim Time].[Date Id], [Measures].[ROI] )
+
+SELECT 
+NON EMPTY 
+    [Dim Customer].[Target Audience].Members ON COLUMNS,
+NON EMPTY
+    [Dim Campaign].[Channels Used].Members ON ROWS
+FROM [A13-Report]
+WHERE ( [Measures].[ROI Avg] )
+

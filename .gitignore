@@ -1,0 +1,21 @@
+# Database files
+*.mdf
+*.ldf
+*.bak
+
+# Videos
+*.mp4
+*.mov
+
+# Python
+__pycache__/
+*.pyc
+
+# Jupyter
+.ipynb_checkpoints/
+
+# VS Code
+.vscode/
+
+# Logs
+*.log
